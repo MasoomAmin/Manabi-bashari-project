@@ -1,0 +1,369 @@
+{% extends "master_softui.html" %}
+{% load static %}
+{% load i18n %}
+{% block css_files %}
+    <link rel="stylesheet" href="{% static "main/softui/form.css" %}">
+{% endblock  %}
+
+
+
+{% block form %}
+    <div class="form-filter {{user.settings.layout}}">
+        <h2 class="form-filter-title">
+            Filters {{object.province}}</h2>
+        <div class="form-group">
+            <label for="province-filter">{% trans "Province" %}</label>
+            <input type="text" class="input-1" oninput="filter_options('1')">
+        </div>
+        <div class="form-group">
+            <label for="district-filter">{% trans "Disctrict" %}</label>
+            <input type="text" class="input-2" oninput="filter_options('2')">
+        </div>
+    </div>
+{% endblock  %}
+
+
+{% block main_content %}
+        {% if user.settings.scroll_form == "scroll" %}
+            <div class="form-container">
+                <form class="form" method="POST" action="{% url "add-employee" %}" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="form-box">
+                        <p class="box-title">{% trans "Step 1: Identification" %}</p>
+                        {% for field in credentials %}
+                        {% if field.label == "Photo" %}
+                        {% elif field.label == "Birth Date" or field.label == "تاریخ تولد" or field.label == "د زیږون نیټه" or field.label == "تاريخ الميلاد" %}
+                        <div class="form-group date-container">
+                            <label for="">{{field.label}}</label>
+                            <input
+                                onclick="renderDateField(1)"
+                                name="birth_date"
+                                type="text"
+                                id="persianDateInput-1"
+                                placeholder="{% trans "تاریخ را انتخاب کنید" %}"
+                                readonly
+                                style="margin-bottom: 10px"
+                                />
+                            <div id="persianDatePicker-1" class="datepicker-box datepicker-box-1"></div>
+                        </div>
+                        {% else %}
+                            <div class="form-group">
+                                <label for="name">{{field.label}}</label>
+                                <div class="input-container">
+                                    {{field}}
+                                </div>
+                            </div>
+                        {% endif %}
+                        {% endfor %}
+                            <div class="form-group">
+                                <label  for="">{% trans "Image" %}</label>
+                                <div class="upload-container">
+                                    <label for="file-upload1" class="file-upload-label">{% trans "Chose File" %}</label>
+                                    <input id="file-upload1" name="photo" class="file-upload" type="file">
+                                    <span id="file-name1" class="file-name">{% trans "No file Chosen" %}</span>
+                                </div>
+                            </div>
+                        <p class="box-title">{% trans "Step 2: National ID" %}</p>
+                        {% for field in national_id %}
+                        {% if field.label == "Issue Date" or field.label == "تاریخ صدور" or field.label == "د صدور نیټه" or field.label == "تاريخ الإصدار" %}
+                            <div class="form-group date-container">
+                                <label for="">{{field.label}}</label>
+                                <input
+                                    onclick="renderDateField(2)"
+                                    name="issue_date"
+                                    type="text"
+                                    id="persianDateInput-2"
+                                    placeholder="{% trans "تاریخ را انتخاب کنید" %}"
+                                    readonly
+                                    style="margin-bottom: 10px"
+                                    />
+                                <div id="persianDatePicker-2" class="datepicker-box datepicker-box-1"></div>
+                            </div>
+                        {% elif field.label == "ID Type" or field.label == "نوع"  or field.label == "ډول" or field.label == "النوع" %}
+                        <div class="radio-group">
+                            <label>{{ field.label }} :</label>
+                            <div class="radio-container">
+                                {% for radio in field %}
+                                    <div class="radio-container radio-option">
+                                        <label for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label>
+                                        {{ radio.tag }}
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="form-group group-{{field.label}}">
+                            <label for="name">{{field.label}}</label>
+                            <div class="input-container">
+                                {{field}}
+                            </div>
+                        </div>
+                        {% endif %}
+                        {% endfor %}
+                    <div class="form-box">
+                        <p class="box-title">{% trans "Step 3: Current Job Description" %}</p>
+                        {% for field in current_job_position %}
+                        {% if field.label == "Assigned Date" or field.label == "تاریخ تعیناتی" or field.label == "د دندې نیټه" or field.label == "تاريخ التعيين" %}
+                            <div class="form-group date-container">
+                                <label for="">{{field.label}}</label>
+                                <input
+                                    onclick="renderDateField(3)"
+                                    name="issue_date"
+                                    type="text"
+                                    id="persianDateInput-3"
+                                    placeholder="{% trans "تاریخ را انتخاب کنید" %}"
+                                    readonly
+                                    style="margin-bottom: 10px"
+                                    />
+                                <div id="persianDatePicker-3" class="datepicker-box datepicker-box-1"></div>
+                            </div>
+                        {% else %}
+                        <div class="form-group">
+                            <label for="name">{{field.label}}</label>
+                            <div class="input-container">
+                                {{field}}
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        {% endfor %}
+                        <p class="box-title">{% trans "Step 4: Brith Place" %}</p>
+                            {% for field in birth_place %}
+                            {% if field.label == "Province" or field.label == "ولایت" or field.label == "المحافظة" %}
+                                <div class="form-group">
+                                    <label for="name">{{field.label}}</label>
+                                    <select class="select-1 province-select" name="province" id="">
+                                        <option value="">-----------------</option>
+                                        {% for province in provinces  %}
+                                            <option {% if object.province.id == province.id %}selected{% endif %} class="{{province.name}}" value="{{province.id}}">{{province.name}}</option>
+                                        {% endfor %}                                        
+                                    </select>
+                                </div>
+                            {% elif field.label == "District" or field.label == "ولسوالی" or field.label == "المقاطعة" %}
+                                <div class="form-group">
+                                    <label for="name">{{field.label}}</label>
+                                    <div class="input-container">
+                                        <select class="select-2 district-select" name="district" id="">
+                                            <option value="">-----------------</option>
+                                            {% for district in districts  %}
+                                                <option {% if object.district.id == district.id %}selected{% endif %} class="{{district.name}} {{district.province.name}}" value="{{district.id}}">{{district.name}}</option>
+                                            {% endfor %}                                        
+                                        </select>
+                                    </div>
+                                </div>    
+                            {% elif field.label == "Village" or field.label == "کلی" or field.label == "قریه" or field.label == "القرية" %}
+                                <div class="form-group">
+                                    <label for="name">{{field.label}}</label>
+                                    <div class="input-container">
+                                        <select class="select-2 village-select" name="village" id="">
+                                            <option value="">-----------------</option>
+                                            {% for village in villages  %}
+                                                <option {% if object.village.id == village.id %}selected{% endif %} class="{{village.name}} {{village.district.name}}" value="{{village.id}}">{{village.name}}</option>
+                                            {% endfor %}                                        
+                                        </select>
+                                    </div>
+                                </div>             
+                            {% else %}
+                                <div class="form-group">
+                                    <label for="name">{{field.label}}</label>
+                                    <div class="input-container">
+                                        {{field}}
+                                    </div>
+                                    {{field.error}}
+                                </div>
+                        {% endif %}
+                        {% endfor %}
+                        <div class="form-buttons">
+                            <a class="submit-btn previous-btn" >{% trans "Cancel" %}</a>
+                            <button type="submit" class="submit-btn" style="font-size:1rem;" type="submit">{% trans "Submit" %}</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            </div>
+            {% else %}
+            <div class="form-container">
+                <form class="form" method="POST" action="{% url "add-employee" %}" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="form-box">
+                        <p class="box-title">{% trans "Step 1: Identification" %}</p>
+                        {% for field in credentials %}
+                        {% if field.label == "Photo" %}
+                        {% elif field.label == "Birth Date" or field.label == "د زیږون نیټه" or field.label == "تاریخ تولد" or field.label == "تاريخ الميلاد" %}
+                        <div class="form-group date-container">
+                            <label for="">{{field.label}}</label>
+                            <input
+                                onclick="renderDateField(1)"
+                                name="birth_date"
+                                type="text"
+                                id="persianDateInput-1"
+                                placeholder="{% trans "تاریخ را انتخاب کنید" %}"
+                                readonly
+                                style="margin-bottom: 10px"
+                                />
+                            <div id="persianDatePicker-1" class="datepicker-box datepicker-box-1"></div>
+                        </div>
+                        {% else %}
+                            <div class="form-group">
+                                <label for="name">{{field.label}}</label>
+                                <div class="input-container">
+                                    {{field}}
+                                </div>
+                            </div>
+                        {% endif %}
+                        {% endfor %}
+                            <div class="form-group">
+                                <label  for="">{% trans "Image" %}</label>
+                                <div class="upload-container">
+                                    <label for="file-upload1" class="file-upload-label">{% trans "Chose File" %}</label>
+                                    <input id="file-upload1" name="photo" class="file-upload" type="file">
+                                    <span id="file-name1" class="file-name">{% trans "No file Chosen" %}</span>
+                                </div>
+                            </div>
+                        <div class="form-buttons">
+                            <a class="submit-btn" href="{% url "employees" %}" >{% trans "Cancel" %}</a>
+                            <a class=" submit-btn next-btn" type="submit">{% trans "Next" %}</a>
+                        </div>
+                    </div>
+                    <div class="form-box">
+                        <p class="box-title">{% trans "Step 2: National ID" %}</p>
+                        {% for field in national_id %}
+                        {% if field.label == "Issue Date" or field.label == "د صدور نیټه" or field.label == "تاریخ صدور" or field.label == "تاريخ الإصدار" %}
+                            <div class="form-group date-container">
+                                <label for="">{{field.label}}</label>
+                                <input
+                                    onclick="renderDateField(2)"
+                                    name="issue_date"
+                                    type="text"
+                                    id="persianDateInput-2"
+                                    placeholder="{% trans "تاریخ را انتخاب کنید" %}"
+                                    readonly
+                                    style="margin-bottom: 10px"
+                                    />
+                                <div id="persianDatePicker-2" class="datepicker-box datepicker-box-1"></div>
+                            </div>
+                        {% elif field.label == "ID Type" or field.label == "نوع"  or field.label == "ډول" or field.label == "النوع" %}
+                        <div class="radio-group">
+                            <label>{{ field.label }} :</label>
+                            <div class="radio-container">
+                                {% for radio in field %}
+                                    <div class="radio-container radio-option">
+                                        <label for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label>
+                                        {{ radio.tag }}
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="form-group group-{{field.label}}">
+                            <label for="name">{{field.label}}</label>
+                            <div class="input-container">
+                                {{field}}
+                            </div>
+                        </div>
+                        {% endif %}
+                        {% endfor %}
+                        <div class="form-buttons">
+                            <a class="submit-btn previous-btn" >{% trans "Previous" %}</a>
+                            <a class=" submit-btn next-btn" type="submit">{% trans "Next" %}</a>
+                        </div>
+                    </div>
+                    <div class="form-box">
+                        <p class="box-title">{% trans "Step 3: Current Job Description" %}</p>
+                        {% for field in current_job_position %}
+                        {% if field.label == "Assigned Date" or field.label == "د دندې نیټه" or field.label == "تاریخ تعیناتی" or field.label == "تاريخ التعيين" %}
+                            <div class="form-group date-container">
+                                <label for="">{{field.label}}</label>
+                                <input
+                                    onclick="renderDateField(3)"
+                                    name="issue_date"
+                                    type="text"
+                                    id="persianDateInput-3"
+                                    placeholder="{% trans "تاریخ را انتخاب کنید" %}"
+                                    readonly
+                                    style="margin-bottom: 10px"
+                                    />
+                                <div id="persianDatePicker-3" class="datepicker-box datepicker-box-1"></div>
+                            </div>
+                        {% else %}
+                        <div class="form-group">
+                            <label for="name">{{field.label}}</label>
+                            <div class="input-container">
+                                {{field}}
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        {% endfor %}
+                        <p class="box-title">{% trans "Step 4: Brith Place" %}</p>
+                            {% for field in birth_place %}
+                            {% if field.label == "Province" or field.label == "ولایت" or field.label == "المحافظة" %}
+                                <div class="form-group">
+                                    <label for="name">{{field.label}}</label>
+                                    <select class="select-1 province-select" name="province" id="">
+                                        <option value="">-----------------</option>
+                                        {% for province in provinces  %}
+                                            <option {% if object.province.id == province.id %}selected{% endif %} class="{{province.name}}" value="{{province.id}}">{{province.name}}</option>
+                                        {% endfor %}                                        
+                                    </select>
+                                </div>
+                            {% if fiel %}{% endif %}
+                            {% elif field.label == "District" or field.label == "ولسوالۍ" or field.label == "المقاطعة" %}
+                                <div class="form-group">
+                                    <label for="name">{{field.label}}</label>
+                                    <div class="input-container">
+                                        <select class="select-2 district-select" name="district" id="">
+                                            <option value="">-----------------</option>
+                                            {% for district in districts  %}
+                                                <option {% if object.district.id == district.id %}selected{% endif %} class="{{district.name}} {{district.province.name}}" value="{{district.id}}">{{district.name}}</option>
+                                            {% endfor %}                                        
+                                        </select>
+                                    </div>
+                                </div>
+                            {% elif field.label == "Village" or field.label == "کلی" or field.label == "قریه" %}
+                                <div class="form-group">
+                                    <label for="name">{{field.label}}</label>
+                                    <div class="input-container">
+                                        <select class="select-3 village-select" name="village" id="">
+                                            <option value="">-----------------</option>
+                                            {% for village in villages  %}
+                                                <option class="{{village.name}} {{village.district.name}}" value="{{village.id}}">{{village.name}}</option>
+                                            {% endfor %}                                        
+                                        </select>
+                                    </div>
+                                </div>                          
+                            {% else %}
+                                <div class="form-group">
+                                    <label for="name">{{field.label}}</label>
+                                    <div class="input-container">
+                                        {{field}}
+                                    </div>
+                                    {{field.error}}
+                                </div>
+                        {% endif %}
+                        {% endfor %}
+                        <div class="form-buttons">
+                            <a class="submit-btn previous-btn" >{% trans "Previous" %}</a>
+                            <button type="submit" class="submit-btn" style="font-size:1rem;" type="submit">{% trans "Submit" %}</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            </main>
+        </div>
+    </div>
+            {% endif %}
+
+    <script>
+        const fileInput = document.getElementById('file-upload1');
+        const fileName = document.getElementById('file-name1');
+        
+        fileInput.addEventListener('change', function () {
+            fileName.textContent = this.files[0]?.name || "No file chosen";
+        });
+    </script>
+{% endblock  %}
+
+{% block js_files %}
+    <script src="{% static "main/softui/date.js" %}"></script>
+{% endblock  %}

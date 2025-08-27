@@ -1,0 +1,178 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="en" dir="{{user.settings.layout}}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{model}}</title>
+    {% if user.settings.loader == "radiation" %}
+    <link rel="stylesheet" href="{% static "main/softui/radiation.css" %}">
+    {% endif %}
+    {% if user.settings.loader == "loading" %}
+    <link rel="stylesheet" href="{% static "main/softui/loading.css" %}">
+    {% endif %}
+    {% if user.settings.loader == "ball_1" %}
+    <link rel="stylesheet" href="{% static "main/softui/loader.css" %}">
+    {% endif %}
+    <link rel="icon" href="{% static "accounts/softui/kabul_university.jpeg" %}">
+    <link rel="stylesheet" href="{% static "main/softui/style.css" %}">
+    <link rel="stylesheet" href="{% static "main/softui/form.css" %}">
+
+    {% block css_files %}{% endblock  %}
+</head>
+<body>
+    {% block form %}{% endblock  %}
+        {% if user.settings.loader == "ball_1" %}
+        <div class="spinner">
+            <div class="container">
+            <div class="dot dot-1"></div>
+            <div class="dot dot-2"></div>
+            <div class="dot dot-3"></div>
+            </div>
+
+            <svg version="1.1" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <filter id="goo">
+                <feGaussianBlur
+                    result="blur"
+                    stdDeviation="10"
+                    in="SourceGraphic"
+                ></feGaussianBlur>
+                <feColorMatrix
+                    values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 21 -7"
+                    mode="matrix"
+                    in="blur"
+                ></feColorMatrix>
+                </filter>
+            </defs>
+            </svg>
+
+        </div>
+         
+        {% endif %}
+        {% if user.settings.loader == "loading" %}
+        <div class="spinner">
+            <div class="loader">
+                <div class="scanner">
+                    <span>{% trans "Loading..." %}</span>
+                </div>
+            </div>
+        </div>
+        {% elif user.settings.loader == "radiation" %}
+        <div class="spinner">
+            <div class="warp-loader">
+                <div class="ring"></div>
+                <div class="ring"></div>
+                <div class="ring"></div>
+                <div class="ring"></div>
+                <div class="core-glow"></div>
+            </div>
+        </div>
+        {% endif %}
+    {% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+        <li class="message {% if user.settings.layout == "rtl" %}rtl-message {% else %} ltr-message{% endif %} message-{{ message.tags }}">{{message}}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    <div class="page-container">
+        <nav class="sidebar">
+            <div class="org-name">
+                <h1 class="heading-primary">
+                {% if user.settings.organization_logo %}
+                    <img class="org-logo-image" src="{{user.settings.organization_logo.url}}"  alt="">
+                {% else %}
+                    <svg class="org-logo">
+                        <use xlink:href="{% static "main/icons/sprite.svg" %}#icon-home" >
+                    </svg>
+                {% endif %}
+                <span>{{user.settings.organization_name}}</span>
+            </h1>
+            </div>
+            <ul>
+                <a href="{% url "main-page" %}" onclick="activePage('dashboard')">
+                    <li class="side-item dashboard">
+                        <svg class="list_icon">
+                            <use xlink:href="{% static "main/icons/sprite.svg" %}#icon-home" >
+                        </svg>
+                        {% trans "Dashboard" %}
+                    </li>
+                </a>
+                <a href="{% url "employees" %}" onclick="activePage('employee')">
+                    <li class="side-item employee">
+                        <svg class="list_icon">
+                            <use xlink:href="{% static "main/icons/sprite.svg" %}#icon-user" >
+                        </svg>
+                        {% trans "Employees" %}
+                    </li>
+                </a>
+                <a href="{% url "settings" %}" onclick="activePage('settings')">
+                    <li class="side-item settings">
+                        <svg class="list_icon">
+                            <use xlink:href="{% static "main/icons/sprite.svg" %}#icon-wrench" >
+                        </svg>
+                        {% trans "Settigs" %}
+                    </li>
+                </a>
+                {% if user.profile.role == "admin" %}
+                <a href="{% url "users-list" %}" onclick="activePage('users')">
+                    <li class="side-item users">
+                        <svg class="list_icon">
+                            <use xlink:href="{% static "main/icons/sprite.svg" %}#icon-users" >
+                        </svg>
+                        {% trans "Users" %}
+                    </li>
+                </a>
+                {% endif %}
+                <a href="#" onclick="toggleMode()">
+                    <li class="side-item light-mode hidden">
+                        <svg class="list_icon">
+                            <use xlink:href="{% static "main/icons/sprite2.svg" %}#icon-sun" >
+                        </svg>
+                        {% trans "Light Mode" %}
+                    </li>
+                    <li class="side-item dark-mode">
+                        <svg class="list_icon">
+                            <use xlink:href="{% static "main/icons/sprite2.svg" %}#icon-moon" >
+                        </svg>
+                        {% trans "Dark Mode" %}
+                    </li>
+                </a>
+                <a href="{% url "logout" %}" onclick="activePage('logout')">
+                    <li class="side-item">
+                        <svg class="list_icon">
+                            <use xlink:href="{% static "main/icons/sprite.svg" %}#icon-stats-bars" >
+                        </svg>
+                        {% trans "Logout" %}
+                    </li>
+                </a>
+            </ul>
+            <ul></ul>
+        </nav>
+
+    <div class="main-container">
+        <header class="header">
+            <svg class="toggle-icon" onclick="toggleSidebare()">
+                <use xlink:href="{% static "main/icons/sprite.svg" %}#icon-menu" >
+            </svg>
+            <div class="user">
+                <!-- From Uiverse.io by alexruix --> 
+                 {% if user.profile.photo %}
+                 <img class="user-image" src="{{user.profile.photo.url}}" />
+                 {% endif %}
+                 <p class="user-name">{{user.profile.profile_name}}</p>
+            </div>
+        </header>
+        
+        <main class="main-content">
+            {% block main_content %}{% endblock  %}
+        </main>
+    </div>
+    </div>
+    <script src="{% static "main/softui/chart.umd.min.js" %}"></script>
+    <script src="{% static "main/softui/index.js" %}"></script>
+    {% block js_files %}{% endblock  %}
+</body>
+</html>

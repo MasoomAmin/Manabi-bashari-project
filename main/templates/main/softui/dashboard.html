@@ -1,0 +1,42 @@
+{% extends "master_softui.html" %}
+{% load static %}
+{% load i18n %}
+{% load custom_filters %}
+
+{% block main_content %}
+<p hidden class="total">{{employees}}</p>
+    <div class="page-discription">
+                <div>
+                    <h2 class="heading-secondary">{% trans "Welcome" %} {{user.profile.profile_name}}</h2>
+                    <p class="page-name"><span>{% trans "Dashboard" %}</span></p>
+                </div>
+            </div>
+            <div class="events">
+                {% for degree in degrees %}
+                    <div class="event event--1">
+                        <div>
+                            <h2 class="amount amount-{{forloop.counter}} heading-secondary">{{degree.employees.count}}</h2>
+                            <p >{{degree.name}}</p>
+                        </div>
+                        <div class="chart">
+                            <canvas id="pieChart-{{forloop.counter}}"></canvas>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            <h3 class="heading-tertiary u-margin-top-3">{% trans "Recent Actions" %}</h3>
+            <div class="recent-actions">
+                {% for log in logs %}
+                <p class="log-row {{log.log_type}} ">
+                    <span>{{log|return_logs:user.settings.language}} {% trans "by User" %} {{user.profile.profile_name}}</span>
+                    <span>{{log.date|date:"Y-m-d"|shamsi_date:user.settings.date_type}}</span>
+                </p>
+                {% endfor %}
+            </div>
+{% endblock  %}
+
+{% block js_files %}
+    <script src="{% static "main/softui/chart.umd.min.js" %}"></script>
+
+            <script src="{% static "main/softui/charts.js" %}"></script>
+{% endblock  %}

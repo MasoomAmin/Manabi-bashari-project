@@ -1,0 +1,787 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-08-27 00:47-0700\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#: .\accounts\templates\accounts\softui\settings.html:13
+#: .\main\templates\main\softui\dashboard.html:10
+msgid "Welcome"
+msgstr "خوش آمدید"
+
+#: .\accounts\templates\accounts\softui\settings.html:14
+#: .\main\templates\main\softui\dashboard.html:11
+#: .\main\templates\main\softui\employee.html:57
+#: .\main\templates\main\softui\employee_details.html:15
+#: .\main\templates\main\softui\users.html:9 .\templates\master_softui.html:78
+msgid "Dashboard"
+msgstr "داشبورد"
+
+#: .\accounts\templates\accounts\softui\settings.html:14
+msgid "Settings"
+msgstr "تنظیمات"
+
+#: .\accounts\templates\accounts\softui\settings.html:28
+msgid "Add Province"
+msgstr "اضافه کردن ولایت"
+
+#: .\accounts\templates\accounts\softui\settings.html:29
+msgid "ًRestore Provinces"
+msgstr "بازیابی ولایت"
+
+#: .\accounts\templates\accounts\softui\settings.html:34
+msgid "Provinces"
+msgstr "ولایات"
+
+#: .\accounts\templates\accounts\softui\settings.html:65
+msgid "Add Distict"
+msgstr "ولسوالی"
+
+#: .\accounts\templates\accounts\softui\settings.html:70 .\main\forms.py:29
+#: .\main\forms.py:82 .\main\templates\main\softui\employee_details.html:114
+#: .\main\templates\main\softui\employee_details.html:141
+#: .\main\templates\main\softui\employee_details.html:263
+msgid "District"
+msgstr "ولسوالی"
+
+#: .\accounts\templates\accounts\softui\settings.html:91
+msgid "Add Degree"
+msgstr "اضافه کردن"
+
+#: .\accounts\templates\accounts\softui\settings.html:93 .\main\forms.py:69
+#: .\main\forms.py:94 .\main\templates\main\softui\employee_details.html:236
+#: .\main\templates\main\softui\employee_details.html:353
+msgid "Degree"
+msgstr "تحصیلات"
+
+#: .\accounts\templates\accounts\softui\settings.html:116
+msgid "Add Village"
+msgstr "قریه اضافه کردن"
+
+#: .\accounts\templates\accounts\softui\settings.html:118
+msgid "Villages"
+msgstr "قریه ها"
+
+#: .\accounts\templates\accounts\softui\settings.html:141
+msgid "Add Education Status"
+msgstr "اضافه کردن رتبه علمی"
+
+#: .\accounts\templates\accounts\softui\settings.html:143
+#: .\main\templates\main\softui\employee_details.html:232
+msgid "Education Status"
+msgstr "رتبه علمی"
+
+#: .\accounts\templates\accounts\softui\settings.html:167
+msgid "Site Configurations"
+msgstr "تنظیمات سایت"
+
+#: .\accounts\templates\accounts\softui\settings.html:172
+msgid "Organization Name"
+msgstr "نام سازمان"
+
+#: .\accounts\templates\accounts\softui\settings.html:176
+msgid "Logo"
+msgstr "لوگو"
+
+#: .\accounts\templates\accounts\softui\settings.html:178
+#: .\accounts\templates\accounts\softui\settings.html:225
+#: .\main\templates\main\softui\add_employee.html:61
+#: .\main\templates\main\softui\add_employee.html:206
+#: .\main\templates\main\softui\update.html:83
+#: .\main\templates\main\softui\update.html:202
+msgid "Chose File"
+msgstr "انتخاب فایل"
+
+#: .\accounts\templates\accounts\softui\settings.html:180
+#: .\accounts\templates\accounts\softui\settings.html:227
+#: .\main\templates\main\softui\add_employee.html:63
+#: .\main\templates\main\softui\add_employee.html:208
+#: .\main\templates\main\softui\update.html:85
+#: .\main\templates\main\softui\update.html:204
+msgid "No file Chosen"
+msgstr "هیچ فایلی انتخاب نشده"
+
+#: .\accounts\templates\accounts\softui\settings.html:184
+msgid "Date Type"
+msgstr "نوع تاریخ"
+
+#: .\accounts\templates\accounts\softui\settings.html:186
+msgid "Gregorian"
+msgstr "میلادی"
+
+#: .\accounts\templates\accounts\softui\settings.html:187
+msgid "Hijri Shamsi"
+msgstr "هجری شمسی"
+
+#: .\accounts\templates\accounts\softui\settings.html:188
+#, fuzzy
+#| msgid "Hijri Shamsi"
+msgid "Hijri Shamsi only number"
+msgstr "هجری شمسی"
+
+#: .\accounts\templates\accounts\softui\settings.html:193
+msgid "Language"
+msgstr "زبان"
+
+#: .\accounts\templates\accounts\softui\settings.html:195
+msgid "Pashto"
+msgstr "پشتو"
+
+#: .\accounts\templates\accounts\softui\settings.html:196
+msgid "Persion"
+msgstr "دری"
+
+#: .\accounts\templates\accounts\softui\settings.html:197
+msgid "Arabic"
+msgstr "عربی"
+
+#: .\accounts\templates\accounts\softui\settings.html:198
+msgid "English"
+msgstr "انگلیسی"
+
+#: .\accounts\templates\accounts\softui\settings.html:202
+msgid "Direction"
+msgstr "جهت"
+
+#: .\accounts\templates\accounts\softui\settings.html:204
+msgid "RTL"
+msgstr "راست به چپ"
+
+#: .\accounts\templates\accounts\softui\settings.html:205
+msgid "LTR"
+msgstr "چپ به راست"
+
+#: .\accounts\templates\accounts\softui\settings.html:209
+msgid "Loading Animation"
+msgstr "انیمیشن لوډ کننده"
+
+#: .\accounts\templates\accounts\softui\settings.html:211
+#: .\templates\master_softui.html:36
+msgid "Loading..."
+msgstr "در حال بارگذاری..."
+
+#: .\accounts\templates\accounts\softui\settings.html:212
+msgid "Radar"
+msgstr "رادار"
+
+#: .\accounts\templates\accounts\softui\settings.html:213
+msgid "Jumping Ball"
+msgstr "توپ جهنده"
+
+#: .\accounts\templates\accounts\softui\settings.html:219
+msgid "Profile Name"
+msgstr "نام پروفایل"
+
+#: .\accounts\templates\accounts\softui\settings.html:223
+msgid "Profile Photo"
+msgstr "عکس پروفایل"
+
+#: .\accounts\templates\accounts\softui\settings.html:232
+msgid "Action Color"
+msgstr "رنګ بارز"
+
+#: .\accounts\templates\accounts\softui\settings.html:234
+msgid "reset"
+msgstr "بازنشانی"
+
+#: .\accounts\templates\accounts\softui\settings.html:237
+msgid "Employee Form"
+msgstr "فرم کارمند"
+
+#: .\accounts\templates\accounts\softui\settings.html:239
+msgid "Scroll"
+msgstr "سکرول"
+
+#: .\accounts\templates\accounts\softui\settings.html:240
+msgid "Segmented"
+msgstr "قطعه یی"
+
+#: .\accounts\templates\accounts\softui\settings.html:244
+#: .\accounts\templates\accounts\softui\settings.html:286
+#: .\main\templates\main\softui\add_employee.html:166
+#: .\main\templates\main\softui\add_employee.html:322
+msgid "Submit"
+msgstr "ثبت"
+
+#: .\accounts\templates\accounts\softui\settings.html:264
+msgid "Password Settings"
+msgstr "تنظیمات رمز عبور"
+
+#: .\accounts\templates\accounts\softui\settings.html:269
+msgid "Username"
+msgstr "نام کاربری"
+
+#: .\accounts\templates\accounts\softui\settings.html:273
+msgid "Current Password"
+msgstr "رمز عبور فعلی"
+
+#: .\accounts\templates\accounts\softui\settings.html:277
+msgid "New Password"
+msgstr "رمز عبور جدید"
+
+#: .\accounts\templates\accounts\softui\settings.html:281
+msgid "Confirm Password"
+msgstr "تایید رمز عبور"
+
+#: .\main\forms.py:11 .\main\templates\main\softui\employee.html:82
+#: .\main\templates\main\softui\employee_details.html:37
+msgid "First Name"
+msgstr "نام"
+
+#: .\main\forms.py:12 .\main\templates\main\softui\employee.html:83
+#: .\main\templates\main\softui\employee_details.html:41
+msgid "Last Name"
+msgstr "تخلص"
+
+#: .\main\forms.py:13 .\main\templates\main\softui\employee.html:84
+#: .\main\templates\main\softui\employee_details.html:45
+msgid "Father Name"
+msgstr "نام پدر"
+
+#: .\main\forms.py:14 .\main\templates\main\softui\employee_details.html:49
+msgid "GrandFather Name"
+msgstr "نام پدرکلان"
+
+#: .\main\forms.py:15 .\main\templates\main\softui\employee.html:85
+#: .\main\templates\main\softui\employee_details.html:53
+msgid "Gender"
+msgstr "جنسیت"
+
+#: .\main\forms.py:16 .\main\templates\main\softui\employee_details.html:86
+msgid "Email"
+msgstr "ایمیل"
+
+#: .\main\forms.py:17 .\main\templates\main\softui\employee.html:86
+#: .\main\templates\main\softui\employee_details.html:74
+msgid "Phone Number"
+msgstr "شماره تماس"
+
+#: .\main\forms.py:18 .\main\templates\main\softui\employee_details.html:90
+msgid "Birth Date"
+msgstr "تاریخ تولد"
+
+#: .\main\forms.py:19 .\main\templates\main\softui\employee_details.html:94
+msgid "Registration Date"
+msgstr "تاریخ ثبت"
+
+#: .\main\forms.py:28 .\main\forms.py:81
+#: .\main\templates\main\softui\add_employee.html:15
+#: .\main\templates\main\softui\employee_details.html:110
+#: .\main\templates\main\softui\employee_details.html:137
+#: .\main\templates\main\softui\employee_details.html:259
+#: .\main\templates\main\softui\update.html:17
+msgid "Province"
+msgstr "ولایت"
+
+#: .\main\forms.py:30 .\main\forms.py:83
+#: .\main\templates\main\softui\employee_details.html:118
+#: .\main\templates\main\softui\employee_details.html:145
+#: .\main\templates\main\softui\employee_details.html:267
+msgid "Village"
+msgstr "قریه"
+
+#: .\main\forms.py:38
+msgid "ID Type"
+msgstr "نوع"
+
+#: .\main\forms.py:39
+msgid "No"
+msgstr "شماره"
+
+#: .\main\forms.py:40 .\main\templates\main\softui\employee_details.html:187
+msgid "Volume"
+msgstr "جلد"
+
+#: .\main\forms.py:41 .\main\templates\main\softui\employee_details.html:191
+msgid "Page"
+msgstr "صفحه"
+
+#: .\main\forms.py:42 .\main\templates\main\softui\employee_details.html:196
+msgid "Issue Date"
+msgstr "تاریخ صدور"
+
+#: .\main\forms.py:43 .\main\templates\main\softui\employee_details.html:208
+msgid "Religion"
+msgstr "دین"
+
+#: .\main\forms.py:44 .\main\templates\main\softui\employee_details.html:204
+msgid "Ethnicity"
+msgstr "قومیت"
+
+#: .\main\forms.py:45 .\main\templates\main\softui\employee_details.html:200
+msgid "Marital Status"
+msgstr "وضعیت تاهل"
+
+#: .\main\forms.py:46 .\main\templates\main\softui\employee_details.html:212
+msgid "Nationality"
+msgstr "ملیت"
+
+#: .\main\forms.py:57
+msgid "Job Organization"
+msgstr "سازمان"
+
+#: .\main\forms.py:58 .\main\templates\main\softui\employee_details.html:299
+msgid "Job Position"
+msgstr "موقعیت وظیفه"
+
+#: .\main\forms.py:59 .\main\templates\main\softui\employee_details.html:303
+msgid "Bast"
+msgstr "بست"
+
+#: .\main\forms.py:60 .\main\templates\main\softui\employee_details.html:307
+msgid "Qadam"
+msgstr "قدم"
+
+#: .\main\forms.py:61 .\main\templates\main\softui\employee_details.html:311
+msgid "Assigned Date"
+msgstr "تاریخ تعیناتی"
+
+#: .\main\forms.py:70 .\main\forms.py:95
+#: .\main\templates\main\softui\employee_details.html:240
+#: .\main\templates\main\softui\employee_details.html:350
+msgid "Field"
+msgstr "رشته"
+
+#: .\main\forms.py:71 .\main\forms.py:96
+#: .\main\templates\main\softui\employee_details.html:244
+#: .\main\templates\main\softui\employee_details.html:351
+msgid "Institute"
+msgstr "موسسه"
+
+#: .\main\forms.py:72 .\main\forms.py:97
+#: .\main\templates\main\softui\employee_details.html:248
+msgid "Graduation Date"
+msgstr "تاریخ فارغ التحصیلی"
+
+#: .\main\forms.py:84 .\main\templates\main\softui\employee_details.html:126
+#: .\main\templates\main\softui\employee_details.html:153
+msgid "House No"
+msgstr "شماره خانه"
+
+#: .\main\forms.py:85 .\main\templates\main\softui\employee_details.html:122
+#: .\main\templates\main\softui\employee_details.html:149
+msgid "Area"
+msgstr "ناحیه"
+
+#: .\main\forms.py:106 .\main\templates\main\softui\employee_details.html:295
+#: .\main\templates\main\softui\employee_details.html:408
+msgid "Organization"
+msgstr "سازمان"
+
+#: .\main\forms.py:107
+msgid "Job Title"
+msgstr "عنوان شغل"
+
+#: .\main\forms.py:108
+msgid "Start Date"
+msgstr "تاریخ شروع"
+
+#: .\main\forms.py:109
+msgid "End Date"
+msgstr "تاریخ اتمام"
+
+#: .\main\forms.py:118 .\main\forms.py:127 .\main\forms.py:136
+#: .\main\forms.py:154 .\main\forms.py:164
+#: .\main\templates\main\softui\users.html:28
+msgid "Name"
+msgstr "نام"
+
+#: .\main\models.py:8
+msgid "Male"
+msgstr "مذکر"
+
+#: .\main\models.py:9
+msgid "Female"
+msgstr "مونث"
+
+#: .\main\models.py:13
+msgid "Single"
+msgstr "مجرد"
+
+#: .\main\models.py:14
+msgid "Married"
+msgstr "متحل"
+
+#: .\main\models.py:15
+msgid "Divorced"
+msgstr "طلاق شده"
+
+#: .\main\models.py:16
+msgid "Widowed"
+msgstr "بیهوه"
+
+#: .\main\models.py:20
+msgid "Paper"
+msgstr "کاغذی"
+
+#: .\main\models.py:21
+msgid "Electronic"
+msgstr "الکترونیکی"
+
+#: .\main\models.py:25
+msgid "Permanent"
+msgstr "دایمی"
+
+#: .\main\models.py:26 .\main\models.py:30
+msgid "Current"
+msgstr "فعلی"
+
+#: .\main\models.py:31
+msgid "History"
+msgstr "تاریخچه"
+
+#: .\main\models.py:35
+msgid "Update"
+msgstr "به‌روزرسانی"
+
+#: .\main\models.py:36 .\main\templates\main\softui\delete.html:14
+msgid "Delete"
+msgstr "حذف"
+
+#: .\main\models.py:37 .\main\templates\main\softui\employee_details.html:319
+#: .\main\templates\main\softui\employee_details.html:331
+#: .\main\templates\main\softui\employee_details.html:388
+msgid "Add"
+msgstr "اضافه کردن"
+
+#: .\main\templates\main\softui\add_employee.html:19
+#: .\main\templates\main\softui\update.html:21
+msgid "Disctrict"
+msgstr "ولسوالی"
+
+#: .\main\templates\main\softui\add_employee.html:32
+#: .\main\templates\main\softui\add_employee.html:177
+msgid "Step 1: Identification"
+msgstr "مرحله 1: شناسایی"
+
+#: .\main\templates\main\softui\add_employee.html:43
+#: .\main\templates\main\softui\add_employee.html:76
+#: .\main\templates\main\softui\add_employee.html:188
+#: .\main\templates\main\softui\add_employee.html:227
+msgid "تاریخ را انتخاب کنید"
+msgstr ""
+
+#: .\main\templates\main\softui\add_employee.html:59
+#: .\main\templates\main\softui\add_employee.html:204
+#, fuzzy
+#| msgid "Clear Image"
+msgid "Image"
+msgstr "پاک کردن عکس"
+
+#: .\main\templates\main\softui\add_employee.html:66
+#: .\main\templates\main\softui\add_employee.html:217
+msgid "Step 2: National ID"
+msgstr "مرحله 2: تذکره"
+
+#: .\main\templates\main\softui\add_employee.html:104
+#: .\main\templates\main\softui\add_employee.html:260
+msgid "Step 3: Current Job Description"
+msgstr "مرحله 3: توصیف وظیفه فعلی"
+
+#: .\main\templates\main\softui\add_employee.html:118
+#: .\main\templates\main\softui\add_employee.html:274
+msgid "Step 4: Brith Place"
+msgstr "مرحله 4: محل تولد"
+
+#: .\main\templates\main\softui\add_employee.html:165
+#: .\main\templates\main\softui\add_employee.html:212
+#: .\main\templates\main\softui\delete.html:21
+#: .\main\templates\main\softui\delete.html:23
+#: .\main\templates\main\softui\delete.html:25
+#: .\main\templates\main\softui\delete.html:27
+#: .\main\templates\main\softui\update.html:223
+#: .\main\templates\main\softui\update.html:225
+#: .\main\templates\main\softui\update.html:227
+msgid "Cancel"
+msgstr "لغو"
+
+#: .\main\templates\main\softui\add_employee.html:213
+#: .\main\templates\main\softui\add_employee.html:256
+msgid "Next"
+msgstr "بعدی"
+
+#: .\main\templates\main\softui\add_employee.html:255
+#: .\main\templates\main\softui\add_employee.html:321
+msgid "Previous"
+msgstr "قبلی"
+
+#: .\main\templates\main\softui\dashboard.html:27
+msgid "Recent Actions"
+msgstr "اقدامات اخیر"
+
+#: .\main\templates\main\softui\dashboard.html:31
+msgid "by User"
+msgstr "توسط کاربر"
+
+#: .\main\templates\main\softui\delete.html:16
+msgid "Are you sure you want to delete this item?"
+msgstr "آیا مطمئن هستید که می خواهید این آیتم را حذف کنید؟"
+
+#: .\main\templates\main\softui\delete.html:29
+msgid "Confirm Delete"
+msgstr "تایید حذف"
+
+#: .\main\templates\main\softui\employee.html:15
+#, fuzzy
+#| msgid "Start Date"
+msgid "Select Fields"
+msgstr "تاریخ شروع"
+
+#: .\main\templates\main\softui\employee.html:17
+#, fuzzy
+#| msgid "Export Excel"
+msgid "Export"
+msgstr "اکسل خروجی"
+
+#: .\main\templates\main\softui\employee.html:34
+#, fuzzy
+#| msgid "Employees"
+msgid "Filter Employees"
+msgstr "کارمندان"
+
+#: .\main\templates\main\softui\employee.html:56
+#: .\main\templates\main\softui\employee_details.html:14
+msgid "Employee"
+msgstr "کارمند"
+
+#: .\main\templates\main\softui\employee.html:57
+#: .\main\templates\main\softui\employee_details.html:15
+#: .\templates\master_softui.html:86
+msgid "Employees"
+msgstr "کارمندان"
+
+#: .\main\templates\main\softui\employee.html:60
+msgid "Add Employee"
+msgstr "اضافه کردن کارمند"
+
+#: .\main\templates\main\softui\employee.html:61
+msgid "Export Excel"
+msgstr "اکسل خروجی"
+
+#: .\main\templates\main\softui\employee.html:62
+msgid "Import Excel"
+msgstr "اکسل ورودی"
+
+#: .\main\templates\main\softui\employee.html:81
+#: .\main\templates\main\softui\users.html:27
+msgid "ID"
+msgstr "آی دی"
+
+#: .\main\templates\main\softui\employee.html:87
+msgid "Reg Date"
+msgstr "تاریخ ثبت"
+
+#: .\main\templates\main\softui\employee.html:88
+#: .\main\templates\main\softui\employee_details.html:354
+#: .\main\templates\main\softui\employee_details.html:411
+#: .\main\templates\main\softui\users.html:30
+msgid "Actions"
+msgstr "اقدامات"
+
+#: .\main\templates\main\softui\employee_details.html:18
+msgid "Generate Word"
+msgstr "تولید سند Word"
+
+#: .\main\templates\main\softui\employee_details.html:32
+msgid "Teacher"
+msgstr "معلم"
+
+#: .\main\templates\main\softui\employee_details.html:78
+msgid "Whatsapp Number"
+msgstr "شماره واتساپ"
+
+#: .\main\templates\main\softui\employee_details.html:82
+msgid "Description"
+msgstr "توضیحات"
+
+#: .\main\templates\main\softui\employee_details.html:99
+#: .\main\templates\main\softui\employee_details.html:218
+#: .\main\templates\main\softui\employee_details.html:317
+msgid "Edit"
+msgstr "ویرایش"
+
+#: .\main\templates\main\softui\employee_details.html:105
+msgid "Permanent Location Info"
+msgstr "اطلاعات محل دایمی"
+
+#: .\main\templates\main\softui\employee_details.html:132
+msgid "Current Location Info"
+msgstr "اطلاعات محل فعلی"
+
+#: .\main\templates\main\softui\employee_details.html:159
+msgid "Edit Current Location"
+msgstr "ویرایش محل فعلی"
+
+#: .\main\templates\main\softui\employee_details.html:161
+msgid "Add Current Location"
+msgstr "اضافه کردن محل فعلی"
+
+#: .\main\templates\main\softui\employee_details.html:164
+msgid "Edit Permenant Location"
+msgstr "ویرایش کردن محل دایمی"
+
+#: .\main\templates\main\softui\employee_details.html:166
+msgid "Add Permenant Location"
+msgstr "اضافه کردن محل دایمی"
+
+#: .\main\templates\main\softui\employee_details.html:173
+msgid "National ID"
+msgstr "تذکره"
+
+#: .\main\templates\main\softui\employee_details.html:178
+msgid "Type"
+msgstr "نوع"
+
+#: .\main\templates\main\softui\employee_details.html:182
+msgid "ID No"
+msgstr "شماره تذکره"
+
+#: .\main\templates\main\softui\employee_details.html:220
+#, fuzzy
+#| msgid "National ID"
+msgid "Add National ID"
+msgstr "تذکره"
+
+#: .\main\templates\main\softui\employee_details.html:227
+msgid "Education"
+msgstr "تحصیلات"
+
+#: .\main\templates\main\softui\employee_details.html:254
+msgid "Birth Place"
+msgstr "محل تولد"
+
+#: .\main\templates\main\softui\employee_details.html:274
+msgid "Edit Education"
+msgstr "ویرایش تحصیلات"
+
+#: .\main\templates\main\softui\employee_details.html:276
+msgid "Add Education"
+msgstr "اضافه کردن تحصیلات"
+
+#: .\main\templates\main\softui\employee_details.html:279
+msgid "Edit Birth Place"
+msgstr "ویرایش محل تولد"
+
+#: .\main\templates\main\softui\employee_details.html:281
+msgid "Add Birth Place"
+msgstr "اضافه کردن محل تولد"
+
+#: .\main\templates\main\softui\employee_details.html:290
+msgid "Current Job"
+msgstr "وظیفه فعلی"
+
+#: .\main\templates\main\softui\employee_details.html:333
+msgid "Education History"
+msgstr "تاریخچه تحصیلات"
+
+#: .\main\templates\main\softui\employee_details.html:352
+msgid "Graduation Year"
+msgstr "سال فارغ التحصیلی"
+
+#: .\main\templates\main\softui\employee_details.html:390
+msgid "Employment History"
+msgstr "تاریخچه استخدام"
+
+#: .\main\templates\main\softui\employee_details.html:409
+msgid "start date"
+msgstr "تاریخ شروع"
+
+#: .\main\templates\main\softui\employee_details.html:410
+msgid "end date"
+msgstr "تاریخ پایان"
+
+#: .\main\templates\main\softui\update.html:15
+msgid "Filters"
+msgstr "فیلترها"
+
+#: .\main\templates\main\softui\update.html:74
+msgid "Clear Image"
+msgstr "پاک کردن عکس"
+
+#: .\main\templates\main\softui\update.html:81
+#: .\main\templates\main\softui\update.html:200
+msgid "Photo"
+msgstr "عکس"
+
+#: .\main\templates\main\softui\update.html:109
+#: .\main\templates\main\softui\update.html:124
+#: .\main\templates\main\softui\update.html:152
+#: .\main\templates\main\softui\update.html:166
+#: .\main\templates\main\softui\update.html:180
+#, fuzzy
+#| msgid "Start Date"
+msgid "Select Date"
+msgstr "تاریخ شروع"
+
+#: .\main\templates\main\softui\update.html:229
+msgid "Save"
+msgstr "ذخیره"
+
+#: .\main\templates\main\softui\users.html:8
+#: .\main\templates\main\softui\users.html:9 .\templates\master_softui.html:103
+msgid "Users"
+msgstr "کاربران"
+
+#: .\main\templates\main\softui\users.html:11
+msgid "Add User"
+msgstr "اضافه کردن کاربر"
+
+#: .\main\templates\main\softui\users.html:29
+msgid "Role"
+msgstr "رول"
+
+#: .\templates\master_softui.html:94
+msgid "Settigs"
+msgstr "تنظیمات"
+
+#: .\templates\master_softui.html:112
+msgid "Light Mode"
+msgstr "حالت روشن"
+
+#: .\templates\master_softui.html:118
+msgid "Dark Mode"
+msgstr "حالت تاریک"
+
+#: .\templates\master_softui.html:126
+msgid "Logout"
+msgstr "خروج"
+
+#~ msgid "Degree Details"
+#~ msgstr "جزئیات مدرک"
+
+#~ msgid "Phone"
+#~ msgstr "تلفن"
+
+#~ msgid "Show"
+#~ msgstr "نمایش"
+
+#~ msgid "Institution"
+#~ msgstr "موسسه"
+
+#~ msgid "Skill"
+#~ msgstr "مهارت"
+
+#~ msgid "House Number"
+#~ msgstr "شماره خانه "
+
+#~ msgid "Full Name"
+#~ msgstr "نام"
+
+#~| msgid "GrandFather Name"
+#~ msgid "Grandfather Name"
+#~ msgstr "نام پدرکلان"

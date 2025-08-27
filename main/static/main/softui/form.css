@@ -1,0 +1,489 @@
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  color: var(--primary-text-color);
+  caret-color: var(--color-action);
+  margin-bottom: 1rem;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+}
+
+input,
+select,textarea {
+  width: 100%;
+  background-color: var(--input-color);
+  padding: 1rem;
+  outline: none;
+  border: none;
+  border-radius: 5px;
+  color: var(--primary-text-color);
+}
+
+input[type="checkbox"]:checked {
+  accent-color: var(--action-color) !important;
+  color: red;
+}
+
+.input-container {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.input-container::after {
+  content: "";
+  border-radius: 10px;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.input-container:has(input:invalid):focus-within::after,.input-container:has(textarea:invalid):focus-within::after {
+  width: 100%;
+  background: var(--color-red);
+  left: 0;
+  transform: translateX(0);
+}
+
+.input-container:has(input:valid)::after,.input-container:has(textarea:valid):focus-within::after {
+  width: 100%;
+  background: var(--color-green);
+  left: 0;
+  transform: translateX(0);
+}
+
+.submit-btn {
+  background-color: var(--action-color);
+  text-align: center;
+  color: white;
+  padding: 1rem;
+  border: none;
+  outline: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 2rem;
+  transition: all 0.3s;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* ------------------------------
+    FORM CONTAINER
+---------------------------------*/
+
+.delete-message {
+  color: var(--color-red);
+  margin-bottom: 1rem;
+}
+
+.delete-form-container {
+  padding: 3rem;
+  background-color: var(--secondary-color);
+  color: var(--primary-text-color);
+  width: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  border-radius: 5px;
+}
+
+.form-container {
+  width: 50%;
+  height: auto;
+  overflow: scroll;
+  margin: auto;
+  padding: 2rem;
+  background-color: var(--secondary-color);
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .form-container {
+    width: 80%;
+  }
+}
+
+.form {
+  height: auto;
+  width: 100%;
+  gap: 1rem;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  scroll-snap-type: x mandatory;
+}
+
+.form-box {
+  width: 100%;
+  flex-shrink: 0;
+  scroll-snap-align: center;
+}
+
+.box-title {
+  color: var(--primary-text-color);
+  font-size: 1.4rem;
+  margin-bottom: 2rem;
+}
+
+.file-upload {
+  width: 40%;
+  align-self: flex-start;
+  margin-top: 2rem;
+}
+
+.submit-btn {
+  display: inline-b;
+  width: 50%;
+  text-align: center;
+  flex-grow: 1;
+  transition: all 0.3s;
+}
+
+.submit-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+option {
+  background-color: var(--input-color);
+  color: var(--primary-text-color);
+  padding: 1rem;
+}
+
+/* -------------------------------
+    CUSTOME FILE UPLOAD
+----------------------------------*/
+
+@media only screen and (max-width: 56.25em) {
+  html {
+    font-size: 50%;
+  }
+}
+@media only screen and (max-width: 75em) {
+  html {
+    font-size: 56.25%;
+  }
+}
+@media only screen and (min-width: 112.5em) {
+  html {
+    font-size: 75%;
+  }
+}
+
+.file-upload {
+  display: none;
+}
+.file-upload-label {
+  color: var(--primary-text-color);
+  background-color: var(--action-color);
+  padding: 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  height: 100%;
+  flex-basis: 20rem;
+}
+
+.upload-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  height: 4rem;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  font-size: 1.2rem;
+  /* color: #0d47a1; */
+  background-color: var(--secondary-color);
+}
+
+.file-name {
+  color: var(--primary-text-color);
+  padding: 1rem;
+  width: 100%;
+}
+
+.form-filter {
+  border-radius: 5px;
+  z-index: 1000;
+  position: absolute;
+  top: 10rem;
+  width: 30rem;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--secondary-color);
+  padding: 1rem;
+  caret-color: var(--action-color);
+}
+
+.form-filter.rtl {
+  left: 4%;
+}
+.form-filter.ltr {
+  right: 4%;
+}
+
+.form-filter input:not(:last-child) {
+  width: 100%;
+  margin-bottom: 1rem;
+  color: var(--primary-text-color);
+  background-color: var(--input-color);
+}
+
+.form-filter-title {
+  color: var(--primary-text-color);
+  text-align: center;
+}
+
+.date-container {
+  position: relative;
+}
+.datepicker-box {
+  border: 1px solid var(--color-border);
+  width: 250px;
+  max-height: 10rem;
+  padding: 10px;
+  overflow: scroll;
+  font-family: sans-serif;
+  direction: rtl;
+  color: var(--primary-text-color);
+  position: absolute;
+  top: 1rem;
+  right: 0rem;
+  background-color: var(--secondary-color);
+}
+
+.datepicker-box-1 {
+  z-index: 1000;
+}
+.datepicker-box-2 {
+  z-index: 900;
+}
+
+.datepicker-header {
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+.date-item {
+  text-align: center;
+  padding: 5px;
+  border: 1px solid #999;
+  cursor: pointer;
+}
+.date-item:hover {
+  background-color: var(--active-hover-color);
+}
+
+.radio-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  accent-color: var(--action-color) !important;
+}
+
+.radio-group {
+  color: var(--primary-text-color);
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  margin-bottom: 1rem;
+}
+
+/* -------------------------
+    CHECKBOX INPUTS
+---------------------------*/
+.overlay {
+  width: 100vw;
+  height: 100vh;
+  z-index: 990;
+  position: fixed;
+  top: 0;
+  display: none;
+}
+
+.overlay.activate {
+  display: block;
+}
+
+.check-box-form {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  translate: -50% -50%;
+  z-index: 1000;
+  width: 80%;
+  opacity: 0;
+  pointer-events: none;
+  transition: all .5s;
+  border-radius: 8px;
+}
+
+.check-box-form.open {
+  top: 50%;
+  opacity: 1;
+  pointer-events: all;
+} 
+
+
+
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+
+
+.form-control.radio-descriptive-select label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 2px solid var(--color-border);
+    border-radius: 8px;
+    background-color: var(--dominant-color);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.form-control.radio-descriptive-select label:hover {
+    border-color: var(--action-color);
+    background-color: var(--dominant-color);
+}
+
+.form-control.radio-descriptive-select input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+
+.form-control.radio-descriptive-select .label-content {
+    color: #718096;
+    font-size: 12px;
+}
+
+/* Selected state */
+.form-control.radio-descriptive-select input[type="checkbox"]:checked + .label-description {
+    color: #4299e1;
+}
+
+.form-control.radio-descriptive-select input[type="checkbox"]:checked ~ .label-description .type-name {
+    color: #4299e1;
+}
+
+.form-control.radio-descriptive-select label:has(input[type="checkbox"]:checked) {
+    border-color: var(--action-color);
+}
+
+.form-title {
+  color: var(--primary-text-color) !important;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.form-title input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+
+
+
+.close-btn {
+  color: red;
+}
+
+
+.model-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--secondary-color);
+}
+
+.model-form .form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+
+.model-form .form-body {
+  max-height: 300px;
+  overflow: scroll;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.model-form .form-body .radio-descriptive-select {
+  width: 100%;
+  height: 100%;
+}
+
+.model-form .close-btn {
+  all: unset;
+  appearance: none;
+  color: white;
+  background-color: #580404;
+  border-radius: 5px;
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.4rem;
+  cursor: pointer;
+  font-family: sans-serif;
+}
+
+.select-box {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.select-box input:focus {
+  border: 1px solid var(--action-color);
+}
+
+.add-btn {
+  background-color: var(--action-color) !important;
+}
+
+.remove-btn {
+  width: 5rem !important;
+}
+

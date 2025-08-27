@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Management System</title>
+    <link rel="icon" href="{% static 'accounts/softui/kabul_university.jpeg' %}" type="image/png">
+    <link rel="stylesheet" href="{% static "accounts/softui/css/login.css" %}">
+</head>
+<body>
+    {% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+        <li class="message message-{{ message.tags }}">{{message}}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    <div class="page-container">
+        <div class="form-container">
+            <form action="{% url "login" %}" class="form" method="POST">
+                {% csrf_token %}
+                <p class="form-title">
+                    Welcome Back
+                </p>
+                <div>
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username">   
+                </div>
+                <div>
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password">
+                </div>
+                <div>
+                    <button class="submit-btn">Submit</button>
+                </div>
+            </form>
+            <div class="details-container">
+                <img src="{% static "accounts/softui/kabul_university.jpeg" %}" alt="#" class="logo">
+                <p class="info">
+                    <span>د کابل پوهنتون ریاست</span>
+                    <span>د مالي او اداري چارو معاونیت</span>
+                    <span>د کارکوونکو چارو آمریت </span>
+                    <span>د سوانحو،ارزونې او دیتابیس لوی مدیریت </span>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

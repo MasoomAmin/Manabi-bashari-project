@@ -1,0 +1,442 @@
+{% extends "master_softui.html" %}
+{% load static %}
+{% load i18n %}
+{% load custom_filters %}
+
+{% block css_files %}
+    <link rel="stylesheet" href="{% static "main/softui/employee_details.css" %}">
+
+{% endblock  %}
+
+{% block main_content %}
+<div class="page-discription u-margin-bottom-3">
+                <div>
+                    <h2 class="heading-secondary">{% trans "Employee" %}</h2>
+                    <p class="page-name"><span>{% trans "Dashboard" %}</span> &raquo;<span>{% trans "Employees" %}</span> &raquo; <span>{{employee.first_name}} {{employee.last_name}}</span></p>
+                </div>
+                <div class="action-buttons">
+                    <a href="{% url "gen-word" id=employee.id %}" class="add-event-button"><span>+</span>{% trans "Generate Word" %}</a>
+                </div>
+
+            </div>
+            <div class="detail-container">
+                <div class="detail-card col-span-3 card-big">
+                    <div class="card-header">
+                        {% if employee.photo %}
+                            <img src="{{employee.photo.url}}" alt="" class="card-image">
+                        {% else %}
+                            <div class="employee-image-name">{{employee.first_name|first}}{{employee.last_name|first}}</div>
+                        {% endif %}
+                        <p class="card-title">
+                            <span>{{employee.first_name}} {{employee.last_name}}</span>
+                            <span>{{employee.current_job_position.job_position}}</span>
+                        </p>
+                    </div>
+                    <div class="card-body">
+                        <p>
+                            <span>{% trans "First Name" %}</span>
+                            <span>{{employee.first_name}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "Last Name" %}</span>
+                            <span>{{employee.last_name}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "Father Name" %}</span>
+                            <span>{{employee.father_name}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "GrandFather Name" %}</span>
+                            <span>{{employee.last_name}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "Gender" %}</span>
+                            {% if employee.gender == "male" %}
+                                <span>
+                                    {% if user.settings.language == 'ps' %} نارینه
+                                    {% elif user.settings.language == 'fa' %} مذکر 
+                                    {% elif user.settings.language == 'ar' %} ذكر 
+                                    {% else %} Male 
+                                    {% endif %}
+                                </span>
+                            {% elif employee.gender == "female" %}
+                                <span>
+                                    {% if user.settings.language == 'ps' %} ښځینه 
+                                    {% elif user.settings.language == 'fa' %} مؤنث 
+                                    {% elif user.settings.language == 'ar' %} أنثى 
+                                    {% else %} Female 
+                                    {% endif %}
+                                </span>
+                            {% endif %}
+
+                        </p>
+                        <p>
+                            <span>{% trans "Phone Number" %}</span>
+                            <span>{{employee.phone}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "Whatsapp Number" %}</span>
+                            <span>{{employee.whatsapp_number}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "Description" %}</span>
+                            <span class="detail-scroll">{{employee.descritpion}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "Email" %}</span>
+                            <span>{{employee.email}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "Birth Date" %}</span>
+                            <span>{{employee.birth_date|date:"Y-m-d"|shamsi_date:user.settings.date_type}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "Registration Date" %}</span>
+                            <span>{{employee.reg_date|date:"Y-m-d"|shamsi_date:user.settings.date_type}}</span>
+                        </p>
+                    </div>
+                    <div class="card-buttons">
+                        <a href="{% url "edit-item" model_name="employee" pk=employee.id redirect_id=employee.id %}" class="action-btn">{% trans "Edit" %}</a>
+                    </div>
+                </div>
+                <div class="detail-card col-span-3 card-big">
+                    <div class="card-header">
+                        <p class="card-title">
+                            <span>{% trans "Permanent Location Info" %}</span>
+                        </p>
+                    </div>
+                    <div class="card-body">
+                        <p>
+                            <span>{% trans "Province" %}</span>
+                            <span>{{permenant_residence.province}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "District" %}</span>
+                            <span>{{permenant_residence.district}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "Village" %}</span>
+                            <span>{{permenant_residence.village}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "Area" %}</span>
+                            <span>{{permenant_residence.area}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "House No" %}</span>
+                            <span>{{permenant_residence.house_no}}</span>
+                        </p>
+                    </div>
+                    <div class="card-header">
+                        <p class="card-title">
+                            <span>{% trans "Current Location Info" %}</span>
+                        </p>
+                    </div>
+                    <div class="card-body">
+                        <p>
+                            <span>{% trans "Province" %}</span>
+                            <span>{{current_residence.province}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "District" %}</span>
+                            <span>{{current_residence.district}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "Village" %}</span>
+                            <span>{{current_residence.village}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "Area" %}</span>
+                            <span>{{current_residence.area}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "House No" %}</span>
+                            <span>{{current_residence.house_no}}</span>
+                        </p>
+                    </div>
+                    <div class="card-buttons">
+                        {% if current_residence.id %}
+                            <a href="{% url "edit-item" model_name="Address" pk=current_residence.id redirect_id=employee.id %}" class="action-btn">{% trans "Edit Current Location" %}</a>
+                        {% else %}
+                            <a href="{% url "add-address" type="current" id=employee.id %}" class="action-btn">{% trans "Add Current Location" %}</a>
+                        {% endif %}
+                        {% if permenant_residence %}
+                            <a href="{% url "edit-item" model_name="Address" pk=permenant_residence.id redirect_id=employee.id %}" class="action-btn">{% trans "Edit Permenant Location" %}</a>
+                        {% else %}
+                            <a href="{% url "add-address" type="permanent" id=employee.id %}" class="action-btn">{% trans "Add Permenant Location" %}</a>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="detail-card col-span-2 card-small">
+                    <div class="card-header">
+                        <p class="card-title">
+                            <span>{% trans "National ID" %}</span>
+                        </p>
+                    </div>
+                    <div class="card-body">
+                        <p>
+                            <span>{% trans "Type" %}</span>
+                            <span>{{employee.national_id.ID_type|capfirst}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "ID No" %}</span>
+                            <span>{{employee.national_id.no}}</span>
+                        </p>
+                        {% if employee.national_id.ID_type == "paper" %}
+                        <p>
+                            <span>{% trans "Volume" %}</span>
+                            <span>{{employee.national_id.volume}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "Page" %}</span>
+                            <span>{{employee.national_id.page}}</span>
+                        </p>
+                        {% endif %}
+                        <p>
+                            <span>{% trans "Issue Date" %}</span>
+                            <span>{{employee.national_id.issue_date|date:"Y-m-d"|shamsi_date:user.settings.date_type}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "Marital Status" %}</span>
+                            <span>{{employee.national_id.marital_status}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "Ethnicity" %}</span>
+                            <span>{{employee.national_id.ethnicity}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "Religion" %}</span>
+                            <span>{{employee.national_id.religion}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "Nationality" %}</span>
+                            <span>{{employee.national_id.nationality}}</span>
+                        </p>
+                    </div>
+                    <div class="card-buttons">
+                        {% if employee.national_id.id %}
+                            <a href="{% url "edit-item" model_name="EmployeeNationalID" pk=employee.national_id.id redirect_id=employee.id %}" class="action-btn">{% trans "Edit" %}</a>
+                        {% else %}
+                            <a href="{% url "add-item" model_name="EmployeeNationalID" pk=employee.id  %}" class="action-btn">{% trans "Add National ID" %}</a>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="detail-card col-span-2 card-small">
+                    <div class="card-header">
+                        <p class="card-title">
+                            <span>{% trans "Education" %}</span>
+                        </p>
+                    </div>
+                    <div class="card-body">
+                        <p>
+                            <span>{% trans "Education Status" %}</span>
+                            <span>{{employee.current_education.degree}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "Degree" %}</span>
+                            <span>{{employee.current_education.education_status}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "Field" %}</span>
+                            <span>{{employee.current_education.field}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "Institute" %}</span>
+                            <span>{{employee.current_education.institute}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "Graduation Date" %}</span>
+                            <span>{{employee.current_education.graduation_date|date:"Y-m-d"|shamsi_date:user.settings.date_type}}</span>
+                        </p>
+                    </div>
+                    <div class="card-header">
+                        <p class="card-title">
+                            <span>{% trans "Birth Place" %}</span>
+                        </p>
+                    </div>
+                    <div class="card-body">
+                        <p>
+                            <span>{% trans "Province" %}</span>
+                            <span>{{employee.birth_place.province}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "District" %}</span>
+                            <span>{{employee.birth_place.district}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "Village" %}</span>
+                            <span>{{employee.birth_place.village}}</span>
+                        </p>
+                    
+                    </div>
+                    <div class="card-buttons">
+                        {% if employee.current_education.id %}
+                            <a href="{% url "edit-item" model_name="CurrentEducationRecord" pk=employee.current_education.id redirect_id=employee.id %}" class="action-btn">{% trans "Edit Education" %}</a>
+                        {% else %}
+                            <a href="{% url "add-item" model_name="CurrentEducationRecord" pk=employee.id  %}" class="action-btn">{% trans "Add Education" %}</a>
+                        {% endif %}
+                        {% if employee.birth_place.id %}
+                            <a href="{% url "edit-item" model_name="BirthPlace" pk=employee.birth_place.id redirect_id=employee.id %}" class="action-btn">{% trans "Edit Birth Place" %}</a>
+                        {% else %}
+                            <a href="{% url "add-item" model_name="BirthPlace" pk=employee.id  %}" class="action-btn">{% trans "Add Birth Place" %}</a>
+                        {% endif %}
+
+                    </div>
+                </div>
+                
+                <div class="detail-card col-span-2 card-small">
+                    <div class="card-header">
+                        <p class="card-title">
+                            <span>{% trans "Current Job" %}</span>
+                        </p>
+                    </div>
+                    <div class="card-body">
+                        <p>
+                            <span>{% trans "Organization" %}</span>
+                            <span>{{employee.current_job_position.job_org}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "Job Position" %}</span>
+                            <span>{{employee.current_job_position.job_position}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "Bast" %}</span>
+                            <span>{{employee.current_job_position.bast}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "Qadam" %}</span>
+                            <span>{{employee.current_job_position.qadam}}</span>
+                        </p>
+                        <p>
+                            <span>{% trans "Assigned Date" %}</span>
+                            <span>{{employee.current_job_position.assigned_date|date:"Y-m-d"|shamsi_date:user.settings.date_type}}</span>
+                        </p>
+                    </div>
+                    <div class="card-buttons">
+                        {% if employee.current_job_position.id %}
+                            <a href="{% url "edit-item" model_name="currentjobposition" pk=employee.current_job_position.id redirect_id=employee.id %}" class="action-btn">{% trans "Edit" %}</a>
+                        {% else %}
+                            <a href="{% url "add-item" model_name="currentjobposition" pk=employee.id %}" class="action-btn">{% trans "Add" %}</a>
+                        {% endif %}
+
+                    </div>
+                </div>
+            </div>
+            
+            <br>
+            <br>
+            <div class="">
+                <div class="table-header">
+                    <div class="">
+                        <a href="{% url "add-item" model_name="EducationHistory" pk=employee.id %}" class="action-btn">{% trans "Add" %}</a>
+                    </div>
+                    <p class="table-title">{% trans "Education History" %}</p>
+                    <div class="filter">
+                        <div class="filter">
+                            <input type="text" class="education_table-filter">
+                            <div class="filter-icon-container" onclick="table_filter('education_table','education_table-filter')">
+                                <svg class="list_icon filter-icon" >
+                                    <use xlink:href="{% static "main/icons/sprite2.svg" %}#icon-filter1" >
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+            <div class="table-container">
+                <table class="education_table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>{% trans "Field" %}</th>
+                            <th>{% trans "Institute" %}</th>
+                            <th>{% trans "Graduation Year" %}</th>
+                            <th>{% trans "Degree" %}</th>
+                            <th>{% trans "Actions" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for record in education_history  %}
+                        <tr>
+                            <td>{{forloop.counter}}</td>
+                           <td>{{record.field}}</td>
+                           <td>{{record.institution}}</td>
+                           <td>{{record.graduation_year}}</td>
+                           <td>{{record.degree}}</td>
+                            <td>
+                                <a href="{% url "edit-item" model_name="EducationHistory" pk=record.id redirect_id=employee.id %}">
+                                    <svg class="list_icon action_icon-edit" >
+                                        <use xlink:href="{% static "main/icons/sprite.svg" %}#icon-edit-pencil" >
+                                    </svg>
+                                </a>
+                                <a href="{% url "delete-item" model_name="EducationHistory" pk=record.id redirect_id=employee.id %}">
+                                    <svg class="list_icon action_icon-delete">
+                                        <use xlink:href="{% static "main/icons/sprite.svg" %}#icon-trashcan" >
+                                    </svg>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                        
+                    </tbody>
+                </table>
+            </div>
+            <br>
+            <br>
+            <div class="">
+                <div class="table-header">
+                    <div class="">
+                        <a href="{% url "add-item" model_name="EmploymentHistory" pk=employee.id %}" class="action-btn">{% trans "Add" %}</a>
+                    </div>
+                    <p class="table-title">{% trans "Employment History" %}</p>
+
+                    <div class="filter">
+                        <div class="filter">
+                            <input type="text" class="employment_table-filter">
+                            <div class="filter-icon-container" onclick="table_filter('employment_table','employment_table-filter')">
+                                <svg class="list_icon filter-icon" >
+                                    <use xlink:href="{% static "main/icons/sprite2.svg" %}#icon-filter1" >
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+            <div class="table-container">
+                <table class="employment_table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>{% trans "Organization" %}</th>
+                            <th>{% trans "start date" %}</th>
+                            <th>{% trans "end date" %}</th>
+                            <th>{% trans "Actions" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for record in employment_history %}
+                        <tr>
+                            <td>{{forloop.counter}}</td>
+                            <td>{{record.organization}}</td>
+                            <td>{{record.start_date|date:"Y-m-d"|shamsi_date:user.settings.date_type}}</td>
+                            <td>{{record.end_date|date:"Y-m-d"|shamsi_date:user.settings.date_type}}</td>
+                            <td>
+                                <a href="{% url "edit-item" model_name="EmploymentHistory" pk=record.id redirect_id=employee.id %}">
+                                    <svg class="list_icon action_icon-edit" >
+                                        <use xlink:href="{% static "main/icons/sprite.svg" %}#icon-edit-pencil" >
+                                    </svg>
+                                </a>
+                                <a href="{% url "delete-item" model_name="EmploymentHistory" pk=record.id redirect_id=employee.id %}">
+                                    <svg class="list_icon action_icon-delete">
+                                        <use xlink:href="{% static "main/icons/sprite.svg" %}#icon-trashcan" >
+                                    </svg>
+                                </a>
+                            </td>
+                        </tr>
+                            {% endfor %}
+
+                    </tbody>
+                </table>
+            </div>
+            </div>
+            
+
+{% endblock  %}

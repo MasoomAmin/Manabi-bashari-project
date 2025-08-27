@@ -1,0 +1,147 @@
+.detail-container {
+  width: 100%;
+  height: auto;
+  background-color: var(--secondary-color);
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1rem;
+  padding: 2rem;
+}
+
+.col-span-3 {
+  grid-column: span 3;
+}
+
+.col-span-2 {
+  grid-column: span 2;
+}
+
+.col-span-all {
+  grid-column: 1 / -1;
+}
+
+.detail-card {
+  border-radius: 8px;
+  border: 1px solid #374151;
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  position: relative;
+}
+
+.card-big {
+  height: 57rem;
+  /* height: auto; */
+}
+
+.detail-scroll {
+  overflow: scroll;
+  text-wrap: nowrap;
+  width: 100rem;
+  height: 3rem;
+  overflow-y:hidden ;
+}
+
+.card-small {
+  height: 44rem;
+}
+
+.card-header {
+  background-color: var(--input-color);
+  padding: 1.5rem;
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.card-image {
+  width: 8rem;
+  height: 8rem;
+  border-radius: 50%;
+}
+
+/* ---------------------
+    CARD DETAILS
+------------------------ */
+
+.card-title {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.card-title > span:first-of-type {
+  font-size: 1.6rem;
+  color: var(--primary-text-color);
+}
+
+.card-title > span:last-of-type {
+  color: var(--primary-text-color);
+  font-size: 1.3rem;
+}
+
+/* ----------------------
+    CARD BODY
+-------------------------*/
+
+.card-body {
+  color: var(--primary-text-color);
+}
+
+.card-body p {
+  font-size: 1.3rem;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--color-border);
+  padding: 1rem;
+}
+
+.card-body p > span {
+  width: 50%;
+}
+
+.action-btn {
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
+  text-align: center;
+  background-color: var(--action-color);
+  color: white;
+  border-radius: 8px;
+  margin-top: 1rem;
+  transition: all 0.3s;
+}
+
+.action-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+.card-buttons {
+  display: flex;
+  gap: 1rem;
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+}
+
+.table-title {
+  font-size: 1.6rem;
+  color: var(--primary-text-color);
+}
+
+.employee-image-name {
+  width: 8rem;
+  height: 8rem;
+  color: var(--action-color);
+  background-color: hsl(from var(--action-color) h s l / 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+
+@media (max-width: 768px) {
+  .detail-container {
+    grid-template-columns: 1fr;
+  }
+}

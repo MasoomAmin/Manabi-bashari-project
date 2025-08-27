@@ -1,0 +1,35 @@
+{% extends "master_softui.html" %}
+{% load static %}
+{% load i18n %}
+
+ {% block css_files %}
+    <link rel="stylesheet" href="{% static "main/softui/form.css" %}">
+
+ {% endblock  %}
+
+
+
+{% block main_content %}
+                <div class="delete-form-container">
+                  <h2>{% trans "Delete" %} {{object}} </h2>
+                  <br>
+                  <h3 class="delete-message">{% trans "Are you sure you want to delete this item?" %}</h3>
+                  <form method="post">
+                      {% csrf_token %}
+                      <div class="form-buttons">
+                      {% if model == "employee" %}
+                          <a href="{% url 'employees' %}" class="action-btn submit-btn">{% trans "Cancel" %}</a>
+                      {% elif model == "educationhistory" %}
+                          <a href="{% url 'employee-details' id=employee.id %}" class="action-btn submit-btn">{% trans "Cancel" %}</a>
+                        {% elif model == "province" or model == "district" or model == "degree" %}
+                          <a href="{% url 'settings'  %}" class="action-btn submit-btn">{% trans "Cancel" %}</a>
+                          {% elif model == "user" %}
+                          <a href="{% url 'users-list'  %}" class="action-btn submit-btn">{% trans "Cancel" %}</a>
+                      {% endif %}
+                      <button type="submit" class="action-btn submit-btn">{% trans "Confirm Delete" %}</button>
+                    </div>
+                  </form>
+                </div>
+{% endblock  %}
+
+      

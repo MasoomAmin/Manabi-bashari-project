@@ -1,0 +1,138 @@
+{% extends "master_softui.html" %}
+{% load static %}
+{% load i18n %}
+{% load custom_filters %}
+
+
+{% block form %}
+<div class="overlay"></div>
+<div class="check-box-form">
+    <form method="POST" action="{% url "export-excel-employees" %}" class="model-form">
+        {% csrf_token %}
+        <div class="form-header">
+            <h2 class="form-title">
+                <input type="checkbox" class="radio-input select-all" name="{{field.value}}" />
+                {% trans "Select Fields" %}
+            </h2>
+            <button class="add-event-button">{% trans "Export" %}</button>
+            <button class="close-btn" type="button">X</button>
+        </div>
+        <div class="form-body">
+
+            <div class="form-control radio-descriptive-select grid">
+                {% for field in employee_fields %}
+                <label>
+                    <input type="checkbox" class="radio-input fields-select" name="{{field.value}}" />
+                    <span class="label-content type-desc">{{field.name}}</span>
+                </label>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="form-header">
+            <h2 class="form-title">
+                <input type="checkbox" class="radio-input" name="all-employees" />
+                {% trans "Filter Employees" %}            </h2>
+            <button class="add-btn close-btn" type="button" onclick="addInput()">+</button>
+        </div>
+        <div class="form-body">
+            <div class="form-control items-form radio-descriptive-select">
+                <div for="" class="select-box">
+                    <select name="item-0" class="item"  placeholder="Select an item">
+                        {% for field in employee_search_fields %}
+                            <option value="{{field.value}}">{{field.name}}</option>
+                        {% endfor %}
+                    </select>
+                    <input type="text" name="quantity-0" min="0" placeholder="value" list="family-items">
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock  %}
+
+{% block main_content %}
+    <div class="page-discription u-margin-bottom-3">
+                <div>
+                    <h2 class="heading-secondary">{% trans "Employee" %}</h2>
+                    <p class="page-name"><span>{% trans "Dashboard" %}</span> &raquo; <span>{% trans "Employees" %}</span></p>
+                </div>
+                <div class="action-buttons">
+                    <a href="{% url "add-employee" %}" class="add-event-button"><span>+</span>{% trans "Add Employee" %}</a>
+                    <a href="#" id="export-excel" class="add-event-button"><span>+</span>{% trans "Export Excel" %}</a>
+                    <a href="{% url "import-excel-employees" %}" class="add-event-button"><span>+</span>{% trans "Import Excel" %}</a>
+                </div>
+
+            </div>
+            <div class="table-header">
+                <div class="filter">
+                    <input type="text" class="employee_table-filter">
+                    <div class="filter-icon-container" onclick="table_filter('employees_table','employee_table-filter')">
+                        <svg class="list_icon filter-icon" >
+                            <use xlink:href="{% static "main/icons/sprite2.svg" %}#icon-filter1" >
+                        </svg>
+                    </div>
+                </div>
+                <p class="table-count">{{employees.count}}</p>
+            </div>
+            <div class="table-container">
+                <table class="employees_table">
+                    <thead>
+                        <tr>
+                            <th>{% trans "ID" %}</th>
+                            <th>{% trans "First Name" %}</th>
+                            <th>{% trans "Last Name" %}</th>
+                            <th>{% trans "Father Name" %}</th>
+                            <th>{% trans "Gender" %}</th>
+                            <th>{% trans "Role" %}</th>
+                            <th>{% trans "Phone Number" %}</th>
+                            <th>{% trans "Reg Date" %}</th>
+                            <th>{% trans "Actions" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for employee in employees %}
+                            <tr>
+                                <td>{{employee.id}}</td>
+                                <td>{{employee.first_name}}</td>
+                                <td>{{employee.last_name}}</td>
+                                <td>{{employee.father_name}}</td>
+                                <td>{{employee.gender}}</td>
+                                <td>{{employee.current_job_position.job_position}}</td>
+                                <td>{{employee.phone}}</td>
+                                <td>{{employee.reg_date|date:"Y-m-d"|shamsi_date:user.settings.date_type}}</td>
+                            <td>
+                                 <a href="{% url "employee-details" id=employee.id %}">
+                                    <svg class="list_icon action_icon-view">
+                                        <use xlink:href="{% static "main/icons/sprite.svg" %}#icon-browser-window-open" >
+                                    </svg>
+                                </a>
+                                <a href="{% url "delete-item" model_name="employee" pk=employee.id redirect_id=employee.id %}">
+                                    <svg class="list_icon action_icon-delete">
+                                        <use xlink:href="{% static "main/icons/sprite.svg" %}#icon-trashcan" >
+                                    </svg>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+            </div>
+{% endblock  %}
+
+
+{% block js_files %}
+<script>
+    const selectAllBoxes = document.querySelector('.select-all')
+selectAllBoxes.addEventListener('click', () => {
+  const boxes = document.querySelectorAll('.fields-select')
+  boxes.forEach(box => {
+    box.checked = selectAllBoxes.checked
+  })
+})
+
+</script>
+    <script src="{% static "main/softui/export.js" %}"></script>
+
+{% endblock  %}
+

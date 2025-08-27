@@ -1,0 +1,310 @@
+{% extends "master_softui.html" %}
+{% load static %}
+{% load i18n %}
+
+
+{% block css_files %}
+<link rel="stylesheet" href="{% static "main/softui/settings.css" %}">
+{% endblock  %}
+
+{% block main_content %}
+    <div class="page-discription">
+                <div>
+                    <h2 class="heading-secondary">{% trans "Welcome" %} {{user.profile.profile_name}}</h2>
+                    <p class="page-name"><span>{% trans "Dashboard" %}</span> &raquo; <span>{% trans "Settings" %}</span></p>
+                </div>
+            </div>
+            <div class="settings-container">
+                <div class="flex-between">
+                    <div class="filter">
+                        <input type="text" class="province-input">
+                        <div class="filter-icon-container" onclick="settingsFilter('province')">
+                            <svg class="list_icon filter-icon" >
+                                <use xlink:href="{% static "main/icons/sprite2.svg" %}#icon-filter1" >
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="flex-between gap-1"> 
+                        <a href="{% url "add-item" model_name="province" pk=1  %}" class="add-event-button"><span>+</span>{% trans "Add Province" %}</a>
+                        <a href="{% url "add-province" %}" class="add-event-button"><span>+</span>{% trans "ًRestore Provinces" %}</a>
+                    </div>
+                </div>
+                <br>
+                <fieldset>
+                    <legend>{% trans "Provinces" %}</legend>
+                    <div class="settings_provinces">
+                        {% for province in provinces %}
+                            <div class="province-box province">
+                                <span>
+                                <a href="{% url "edit-item" model_name="province" pk=province.id redirect_id=1 %}">
+                                    <svg class="list_icon action_icon-edit" >
+                                        <use xlink:href="{% static "main/icons/sprite.svg" %}#icon-edit-pencil" >
+                                    </svg>
+                                </a>
+                                    <a href="{% url "delete-item" model_name="province" pk=province.id redirect_id=1 %}">
+                                        <svg class="list_icon action_icon-delete">
+                                            <use xlink:href="{% static "main/icons/sprite.svg" %}#icon-trashcan" >
+                                        </svg>
+                                    </a>
+                            </span>{{province.name}}</div>
+                        {% endfor %}
+                    </div>
+                </fieldset>
+            </div>
+            <div class="settings-container">
+                <div class="flex-between">
+                    <div class="filter">
+                        <input type="text" class="district-input">
+                        <div class="filter-icon-container" onclick="settingsFilter('district')">
+                            <svg class="list_icon filter-icon" >
+                                <use xlink:href="{% static "main/icons/sprite2.svg" %}#icon-filter1" >
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="flex-between">
+                        <a href="{% url "add-item" model_name="district" pk=1  %}" class="add-event-button"><span>+</span>{% trans "Add Distict" %}</a>
+                    </div>
+                </div>
+                <br>
+                <fieldset>
+                    <legend>{% trans "District" %}</legend>
+                    <div class="settings_provinces">
+                        {% for district in districts %}
+                            <div class="province-box district">
+                                <span>
+                                <a href="{% url "edit-item" model_name="district" pk=district.id redirect_id=1 %}">
+                                    <svg class="list_icon action_icon-edit" >
+                                        <use xlink:href="{% static "main/icons/sprite.svg" %}#icon-edit-pencil" >
+                                    </svg>
+                                </a>
+                                    <a href="{% url "delete-item" model_name="district" pk=district.id redirect_id=1 %}">
+                                        <svg class="list_icon action_icon-delete">
+                                            <use xlink:href="{% static "main/icons/sprite.svg" %}#icon-trashcan" >
+                                        </svg>
+                                    </a>
+                            </span>{{district.name}}</div>
+                        {% endfor %}
+                    </div>
+                </fieldset>
+            </div>
+            <div class="settings-container">
+                <p class="button-container"><a href="{% url "add-item" model_name="degree" pk=1  %}" class="add-event-button"><span>+</span>{% trans "Add Degree" %}</a></p>
+                <fieldset>
+                    <legend>{% trans "Degree" %}</legend>
+                    <div class="settings_provinces">
+                        {% for degree in degrees %}                        
+                        <div class="province-box">
+                        <span>
+                            <a href="{% url "edit-item" model_name="degree" pk=degree.id redirect_id=1 %}">
+                                <svg class="list_icon action_icon-edit" >
+                                    <use xlink:href="{% static "main/icons/sprite.svg" %}#icon-edit-pencil" >
+                                </svg>
+                            </a>
+                            <a href="{% url "delete-item" model_name="degree" pk=degree.id redirect_id=1 %}">
+                                <svg class="list_icon action_icon-delete">
+                                    <use xlink:href="{% static "main/icons/sprite.svg" %}#icon-trashcan" >
+                                </svg>
+                            </a>
+                        </span>
+                        {{degree.name}}
+                    </div>
+                        {% endfor %}
+                    </div>
+                </fieldset>
+            </div>
+            <div class="settings-container">
+                <p class="button-container"><a href="{% url "add-item" model_name="village" pk=1  %}" class="add-event-button"><span>+</span>{% trans "Add Village" %}</a></p>
+                <fieldset>
+                    <legend>{% trans "Villages" %}</legend>
+                    <div class="settings_provinces">
+                        {% for village in villages %}                        
+                        <div class="province-box">
+                        <span>
+                            <a href="{% url "edit-item" model_name="village" pk=village.id redirect_id=1 %}">
+                                <svg class="list_icon action_icon-edit" >
+                                    <use xlink:href="{% static "main/icons/sprite.svg" %}#icon-edit-pencil" >
+                                </svg>
+                            </a>
+                            <a href="{% url "delete-item" model_name="village" pk=village.id redirect_id=1 %}">
+                                <svg class="list_icon action_icon-delete">
+                                    <use xlink:href="{% static "main/icons/sprite.svg" %}#icon-trashcan" >
+                                </svg>
+                            </a>
+                        </span>
+                        {{village.name}}
+                    </div>
+                        {% endfor %}
+                    </div>
+                </fieldset>
+            </div>
+            <div class="settings-container">
+                <p class="button-container"><a href="{% url "add-item" model_name="educationstatus" pk=1  %}" class="add-event-button"><span>+</span>{% trans "Add Education Status" %}</a></p>
+                <fieldset>
+                    <legend>{% trans "Education Status" %}</legend>
+                    <div class="settings_provinces">
+                        {% for education_status in education_statuss %}                        
+                        <div class="province-box">
+                        <span>
+                            <a href="{% url "edit-item" model_name="educationstatus" pk=education_status.id redirect_id=1 %}">
+                                <svg class="list_icon action_icon-edit" >
+                                    <use xlink:href="{% static "main/icons/sprite.svg" %}#icon-edit-pencil" >
+                                </svg>
+                            </a>
+                            <a href="{% url "delete-item" model_name="educationstatus" pk=education_status.id redirect_id=1 %}">
+                                <svg class="list_icon action_icon-delete">
+                                    <use xlink:href="{% static "main/icons/sprite.svg" %}#icon-trashcan" >
+                                </svg>
+                            </a>
+                        </span>
+                        {{education_status.name}}
+                    </div>
+                        {% endfor %}
+                    </div>
+                </fieldset>
+            </div>
+            <div class="settings-container">
+                <fieldset>
+                    <legend>{% trans "Site Configurations" %}</legend>
+                    <div>
+                        <form action="{% url "settings" %}" class="configuration-form" method="POST" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            <div class="form-group">
+                                <label for="org-name">{% trans "Organization Name" %}</label>
+                                <input type="text" value="{{user.settings.organization_name}}" name="org_name" id="org-name">
+                            </div>
+                            <div class="form-group">
+                                <label  for="">{% trans "Logo" %}</label>
+                                <div class="upload-container">
+                                    <label for="file-upload1" class="file-upload-label">{% trans "Chose File" %}</label>
+                                    <input id="file-upload1" class="file-upload" type="file" name="org_logo">
+                                    <span id="file-name1" class="file-name">{% trans "No file Chosen" %}</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="org-name">{% trans "Date Type" %}</label>
+                                <select name="date_type" id="date-type">
+                                    <option {% if user.settings.date_type == "g" %}selected{% endif %} value="g">{% trans "Gregorian" %}</option>
+                                    <option {% if user.settings.date_type == "s" %}selected{% endif %} value="s">{% trans "Hijri Shamsi" %}</option>
+                                    <option {% if user.settings.date_type == "o" %}selected{% endif %} value="o">{% trans "Hijri Shamsi only number" %}</option>
+                                </select>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="language">{% trans "Language" %}</label>
+                                <select name="language" id="language">
+                                    <option {% if user.settings.language == "ps" %}selected{% endif %} value="ps">{% trans "Pashto" %}</option>
+                                    <option {% if user.settings.language == "fa" %}selected{% endif %} value="fa">{% trans "Persion" %}</option>
+                                    <option {% if user.settings.language == "ar" %}selected{% endif %} value="ar">{% trans "Arabic" %}</option>
+                                    <option {% if user.settings.language == "en" %}selected{% endif %} value="en">{% trans "English" %}</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="layout">{% trans "Direction" %}</label>
+                                <select name="layout" id="layout">
+                                    <option {% if user.settings.layout == "rtl" %}selected{% endif %} value="rtl">{% trans "RTL" %}</option>
+                                    <option {% if user.settings.layout == "ltr" %}selected{% endif %} value="ltr">{% trans "LTR" %}</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="loader">{% trans "Loading Animation" %}</label>
+                                <select name="loader" id="loader">
+                                    <option {% if user.settings.loader == "loading" %}selected{% endif %} value="loading">{% trans "Loading..." %}</option>
+                                    <option {% if user.settings.loader == "radiation" %}selected{% endif %} value="radiation">{% trans "Radar" %}</option>
+                                    <option {% if user.settings.loader == "ball_1" %}selected{% endif %} value="ball_1">{% trans "Jumping Ball" %}</option>
+                                </select>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="org-name">{% trans "Profile Name" %}</label>
+                                <input type="text" name="profile_name" value={{user.profile.profile_name}}>
+                            </div>
+                            <div class="form-group">
+                                <label  for="">{% trans "Profile Photo" %}</label>
+                                <div class="upload-container">
+                                    <label for="file-upload2" class="file-upload-label">{% trans "Chose File" %}</label>
+                                    <input id="file-upload2" class="file-upload" type="file" name="profile_image">
+                                    <span id="file-name2" class="file-name">{% trans "No file Chosen" %}</span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="org-name">{% trans "Action Color" %}</label>
+                                <input type="color"  style="width:100%; height:4rem;" class="action-color" oninput="changeActionColor('change')">
+                                <a class="reset-btn {% if user.settings.layout == "rtl" %}rtl {% else %} ltr{% endif %} " onclick="changeActionColor('reset')">{% trans "reset" %}</a>
+                            </div>
+                                                        <div class="form-group">
+                                <label for="loader">{% trans "Employee Form" %}</label>
+                                <select name="scroll_form" id="loader">
+                                    <option {% if user.settings.scroll_form == "scroll" %}selected{% endif %} value="scroll">{% trans "Scroll" %}</option>
+                                    <option {% if user.settings.scroll_form == "segmented" %}selected{% endif %} value="segmented">{% trans "Segmented" %}</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <button type="submit" class="add-event-button">{% trans "Submit" %}</button>
+                            </div>
+                            <div class="form-group">
+                                {% if user.profile.role == "admin" %}
+                                {% if ip != "none" %}
+                                <p class="lan-link">LAN Link: http:\\{{ip}}:8000</p>
+                                {% else %}
+                                <p class="lan-link">No Network Connection...</p>
+                    
+                                {% endif %}
+                                
+                                {% endif %}
+                            </div>
+                        </form>
+                    </div>
+                </fieldset>
+
+            </div>
+            <div class="settings-container">
+                <fieldset>
+                    <legend>{% trans "Password Settings" %}</legend>
+                    <div>
+                        <form action="{% url "edit-password" id=user.id %}" class="configuration-form" method="POST">
+                            {% csrf_token %}
+                            <div class="form-group">
+                                <label for="username">{% trans "Username" %}</label>
+                                <input type="text" value="{{user.usernmae}}" name="username" id="username">
+                            </div>
+                            <div class="form-group">
+                                <label for="current-password">{% trans "Current Password" %}</label>
+                                <input type="password" name="current_password" id="current-password">
+                            </div>
+                            <div class="form-group">
+                                <label for="new-password">{% trans "New Password" %}</label>
+                                <input type="password" name="new_password" id="new-password">
+                            </div>
+                            <div class="form-group">
+                                <label for="confirm-password">{% trans "Confirm Password" %}</label>
+                                <input type="password" name="confirm_password" id="confirm-password">
+                            </div>
+                            
+                            <div class="form-group">
+                                <button type="submit" class="add-event-button">{% trans "Submit" %}</button>
+                            </div>
+                        </form>
+                            
+                    </div>
+                </fieldset>
+            </div>
+{% endblock  %}
+
+{% block js_files %}
+    <script>
+        const fileInput = document.getElementById('file-upload1');
+        const fileInput2 = document.getElementById('file-upload2');
+        const fileName = document.getElementById('file-name1');
+        const fileName2 = document.getElementById('file-name2');
+
+        fileInput.addEventListener('change', function () {
+        fileName.textContent = this.files[0]?.name || "No file chosen";
+        });
+        fileInput2.addEventListener('change', function () {
+        fileName2.textContent = this.files[0]?.name || "No file chosen";
+        });
+
+    </script>
+{% endblock  %}
